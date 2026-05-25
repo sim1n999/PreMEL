@@ -1,7 +1,7 @@
 # PReMEL
 
 <p align="center">
-  <img src="image/introduction/P8_formal_figure1_rl_motivation.png" alt="Motivation of PReMEL" width="900">
+  <img src="image/introduction.png" alt="Motivation of PReMEL" width="900">
 </p>
 
 <p align="center">
@@ -177,7 +177,7 @@ PReMEL/
 ├── config_backbone/       # Main backbone configs for WikiMEL, RichpediaMEL, and WikiDiverse
 ├── config_rl/             # Main PReMEL policy configs for the three datasets
 ├── data/                  # Local dataset directory, intentionally not tracked
-├── image/introduction/    # Introduction figure used in this README
+├── image/introduction.png # Introduction figure used in this README
 ├── model/                 # Local CLIP checkpoint directory, intentionally not tracked
 ├── README.md
 └── requirements.txt

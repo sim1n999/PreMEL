@@ -20,7 +20,7 @@ requirements.txt
 data/.gitkeep
 model/.gitkeep
 
-image/introduction/P8_formal_figure1_rl_motivation.png
+image/introduction.png
 
 codes/__init__.py
 codes/model/__init__.py
