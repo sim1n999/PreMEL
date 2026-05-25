@@ -1,0 +1,68 @@
+# PReMEL config for WikiMEL
+# Actor-Critic RL with Gumbel-Softmax + Modality Dropout Augmentation
+run_name: WikiMEL
+seed: 43
+pretrained_model: 'model/clip-vit-base-patch32'
+lr: 1e-5
+weights: 0.08
+label_smoothing: 0
+dynamic_loss: True
+
+# ---- Pretrained backbone (Phase 1 warmup uses this if backbone_warmup_epochs=0) ----
+pretrained_backbone: 'codes_rl/epoch=21-step=6226.ckpt'
+
+# ---- PReMEL policy parameters ----
+backbone_warmup_epochs: 0       # Use the pretrained backbone, then train the RL policy
+rl_hidden_dim: 256              # Actor/Critic hidden dim (hierarchical encoding, 224->256->128->3)
+rl_actor_lr: 5e-5               # Actor learning rate
+rl_critic_lr: 5e-4              # Critic learning rate
+entropy_coef: 0.02              # entropy regularization coefficient beta
+critic_coef: 0.5                # critic loss weight lambda
+ortho_coef: 0.001               # orthogonality constraint coefficient (0.01 -> 0.001)
+gumbel_tau_start: 1.0           # Gumbel-Softmax initial temperature
+gumbel_tau_end: 0.1             # Gumbel-Softmax final temperature
+p_drop_max: 0.15                # Max modality dropout probability
+min_entropy: 0.3                # Minimum entropy threshold (adaptive boost)
+max_grad_norm: 0.5              # Gradient clipping norm (now actually used!)
+rl_blend_alpha: 0.25            # Max residual policy contribution over backbone matcher score
+rl_blend_warmup_epochs: 4       # Gradually ramp RL contribution to avoid early score collapse
+
+data:
+  num_entity: 109976
+  kb_img_folder: data/WikiMEL/kb_image
+  mention_img_folder: data/WikiMEL/mention_image
+  qid2id: data/WikiMEL/qid2id.json
+  entity: data/WikiMEL/kb_entity.json
+  train_file: data/WikiMEL/WIKIMEL_train.json
+  dev_file: data/WikiMEL/WIKIMEL_dev.json
+  test_file: data/WikiMEL/WIKIMEL_test.json
+  batch_size: 32
+  num_workers: 4
+  text_max_length: 40
+  eval_chunk_size: 4000
+  eval_batch_size: 10
+  embed_update_batch_size: 256
+
+model:
+  input_hidden_dim: 512
+  input_image_hidden_dim: 768
+  hidden_dim: 96
+  dv: 96
+  dt: 512
+  TGLU_hidden_dim: 96
+  IDLU_hidden_dim: 96
+  CMFU_hidden_dim: 96
+  text_dropout: 0
+  visual_dropout: 0
+  TGLU_dropout: 0
+  IDLU_dropout: 0
+  CMFU_dropout: 0
+  JEIU_dropout: 0
+
+trainer:
+  accelerator: 'gpu'
+  devices: 1
+  max_epochs: 20
+  num_sanity_val_steps: 0
+  check_val_every_n_epoch: 2
+  log_every_n_steps: 30

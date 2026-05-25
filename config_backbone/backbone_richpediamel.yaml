@@ -1,0 +1,53 @@
+# Enhanced backbone config for RichpediaMEL
+run_name: RichpediaMEL
+seed: 43
+pretrained_model: 'model/clip-vit-base-patch32'
+lr: 1e-5
+weights: 0.08
+label_smoothing: 0.05
+dynamic_loss: True
+
+# Enable all loss components
+ablation: null
+
+data:
+  num_entity: 160933
+  kb_img_folder: data/RichpediaMEL/kb_image
+  mention_img_folder: data/RichpediaMEL/mention_images
+  qid2id: data/RichpediaMEL/qid2id.json
+  entity: data/RichpediaMEL/kb_entity.json
+  train_file: data/RichpediaMEL/RichpediaMEL_train.json
+  dev_file: data/RichpediaMEL/RichpediaMEL_dev.json
+  test_file: data/RichpediaMEL/RichpediaMEL_test.json
+
+  batch_size: 64
+  num_workers: 4
+  text_max_length: 40
+
+  eval_chunk_size: 4000
+  eval_batch_size: 10
+  embed_update_batch_size: 256
+
+model:
+  input_hidden_dim: 512
+  input_image_hidden_dim: 768
+  hidden_dim: 96
+  dv: 96
+  dt: 512
+  TGLU_hidden_dim: 96
+  IDLU_hidden_dim: 96
+  CMFU_hidden_dim: 96
+  text_dropout: 0
+  visual_dropout: 0
+  TGLU_dropout: 0
+  IDLU_dropout: 0
+  CMFU_dropout: 0
+  JEIU_dropout: 0
+
+trainer:
+  accelerator: 'gpu'
+  devices: 1
+  max_epochs: 25
+  num_sanity_val_steps: 0
+  check_val_every_n_epoch: 1
+  log_every_n_steps: 30

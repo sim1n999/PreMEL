@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local data and model assets
+data/**
+model/**
+!data/.gitkeep
+!model/.gitkeep
+
+# Training outputs
+baseline/
+runs/
+runs_rl/
+lightning_logs/
+wandb/
+experiments/logs/
+experiments/results/
+experiments/state/
+experiments/validation_suite/logs/
+experiments/validation_suite/results/
+experiments/validation_suite/state/
+experiments/validation_suite/profile/
+experiments/profile/
+
+# Model checkpoints and large artifacts
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# Logs
+*.log
+
+# LaTeX build outputs
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.xdv
+
+# Local Codex research cache
+.codex/_auto_claude_code_research_in_sleep/

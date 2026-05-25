@@ -1,0 +1,70 @@
+# PReMEL config for WikiDiverse
+# Actor-Critic RL with Gumbel-Softmax + Modality Dropout Augmentation
+run_name: WikiDiverse
+seed: 43
+pretrained_model: 'model/clip-vit-base-patch32'
+lr: 1e-6
+weights: 0.08
+label_smoothing: 0
+dynamic_loss: True
+
+# ---- Load pretrained backbone; if missing, train backbone from scratch first ----
+pretrained_backbone: 'runs/model/WikiDiverse.ckpt'
+scratch_backbone_warmup_epochs: 10
+scratch_backbone_lr: 1e-5
+
+# ---- PReMEL policy parameters ----
+backbone_warmup_epochs: 0       # Auto-raised to scratch_backbone_warmup_epochs if checkpoint is missing
+rl_hidden_dim: 128
+rl_actor_lr: 5e-5
+rl_critic_lr: 5e-4
+entropy_coef: 0.02
+critic_coef: 0.5
+ortho_coef: 0.001
+gumbel_tau_start: 1.0
+gumbel_tau_end: 0.1
+p_drop_max: 0.15
+min_entropy: 0.3
+max_grad_norm: 0.5
+rl_blend_alpha: 0.15
+rl_blend_warmup_epochs: 4
+
+data:
+  num_entity: 132460
+  kb_img_folder: data/WikiDiverse/kb_image
+  mention_img_folder: data/WikiDiverse/mention_image
+  qid2id: data/WikiDiverse/qid2id.json
+  entity: data/WikiDiverse/kb_entity.json
+  train_file: data/WikiDiverse/WikiDiverse_train.json
+  dev_file: data/WikiDiverse/WikiDiverse_dev.json
+  test_file: data/WikiDiverse/WikiDiverse_test.json
+  batch_size: 32
+  num_workers: 4
+  text_max_length: 40
+  eval_chunk_size: 8000
+  eval_batch_size: 10
+  embed_update_batch_size: 512
+model:
+  input_hidden_dim: 512
+  input_image_hidden_dim: 768
+  hidden_dim: 96
+  dv: 96
+  dt: 512
+  TGLU_hidden_dim: 96
+  IDLU_hidden_dim: 96
+  CMFU_hidden_dim: 96
+  text_dropout: 0
+  visual_dropout: 0
+  TGLU_dropout: 0
+  IDLU_dropout: 0
+  CMFU_dropout: 0
+  JEIU_dropout: 0
+
+trainer:
+  accelerator: 'gpu'
+  devices: 1
+  max_epochs: 30
+  num_sanity_val_steps: 0
+  check_val_every_n_epoch: 2
+  log_every_n_steps: 30
+
